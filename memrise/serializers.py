@@ -89,7 +89,26 @@ class WordSerializer(serializers.ModelSerializer):
 
 class LessonSerializer(serializers.ModelSerializer):
     words = WordSerializer(many=True, read_only=True)
+    course_id = serializers.PrimaryKeyRelatedField(
+        source="course",
+        read_only=True
+    )
 
     class Meta:
         model = Lesson
-        fields = ["id", "name", "lesson_index", "course", "words"]
+        fields = ["id", "name", "lesson_index", "words", "course_id"]
+
+class CreateLessonSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Lesson
+        fields = ["name", "lesson_index", "course"]
+
+class UpdateLessonSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Lesson
+        fields = ["name", "lesson_index", "course"]
+        extra_kwargs = {
+            "name": {"required": False},
+            "lesson_index": {"required": False},
+            "course": {"required": False},
+        }
