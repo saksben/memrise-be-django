@@ -1,5 +1,22 @@
 from rest_framework import serializers
-from .models import User, Course, Language, Lesson
+from .models import User, Course, Language, Lesson, Word
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "username",
+            "points",
+            "to_learn_per",
+            "to_review_per",
+            "to_speed_per",
+            "to_difficult_per",
+        ]
+        read_only_fields = ["id", "points", "to_learn_per", "to_review_per", "to_speed_per", "to_difficult_per"]
 
 
 class CreateUserSerializer(serializers.ModelSerializer):
@@ -82,9 +99,78 @@ class LanguageSerializer(serializers.ModelSerializer):
 
 
 class WordSerializer(serializers.ModelSerializer):
+    lesson_id = serializers.PrimaryKeyRelatedField(
+        source="lesson",
+        queryset=Lesson.objects.all()
+    )
+
     class Meta:
         model = Word
-        fields = ["id", "text", "translation", "lesson"]
+        fields = [
+            "id",
+            "name",
+            "translation",
+            "literal",
+            "pronunciation",
+            "part_of_speech",
+            "gender",
+            "mems",
+            "progress",
+            "is_difficult",
+            "is_ignored",
+            "time_til_review",
+            "lesson_id"
+        ]
+
+class CreateWordSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Word
+        fields = [
+            "name",
+            "translation",
+            "literal",
+            "pronunciation",
+            "part_of_speech",
+            "gender",
+            "mems",
+            "progress",
+            "is_difficult",
+            "is_ignored",
+            "time_til_review",
+            "lesson"
+        ]
+
+class UpdateWordSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Word
+        fields = [
+            "name",
+            "translation",
+            "literal",
+            "pronunciation",
+            "part_of_speech",
+            "gender",
+            "mems",
+            "progress",
+            "is_difficult",
+            "is_ignored",
+            "time_til_review",
+            "lesson"
+        ]
+        extra_kwargs = {
+            "name": {"required": False},
+            "translation": {"required": False},
+            "literal": {"required": False},
+            "pronunciation": {"required": False},
+            "part_of_speech": {"required": False},
+            "gender": {"required": False},
+            "mems": {"required": False},
+            "progress": {"required": False},
+            "is_difficult": {"required": False},
+            "is_ignored": {"required": False},
+            "time_til_review": {"required": False},
+            "lesson": {"required": False},
+        }
 
 
 class LessonSerializer(serializers.ModelSerializer):

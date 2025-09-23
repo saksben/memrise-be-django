@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.hashers import make_password
+from django.utils import timezone
 
 
 class User(models.Model):
@@ -80,3 +81,28 @@ class Lesson(models.Model):
 
     def __str__(self):
         return f"{self.name} (Course {self.course_id})"
+    
+
+class Word(models.Model):
+    name = models.CharField(max_length=255)
+    translation = models.CharField(max_length=255, blank=True, null=True)
+    literal = models.CharField(max_length=255, blank=True, null=True)
+    pronunciation = models.CharField(max_length=255, blank=True, null=True)
+    part_of_speech = models.CharField(max_length=50, blank=True, null=True)
+    gender = models.CharField(max_length=50, blank=True, null=True)
+    mems = models.TextField(blank=True, null=True)  # JSON as string
+
+    progress = models.IntegerField(default=0)
+    is_difficult = models.BooleanField(default=False)
+    is_ignored = models.BooleanField(default=False)
+    time_til_review = models.DateTimeField(blank=True, null=True)
+
+    # Relations
+    lesson = models.ForeignKey(
+        "Lesson",
+        related_name="words",
+        on_delete=models.CASCADE
+    )
+
+    def __str__(self):
+        return f"{self.name} ({self.lesson.name})"
