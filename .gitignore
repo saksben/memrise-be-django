@@ -1,0 +1,27 @@
+.env
+
+# Python/Django artifacts
+__pycache__/
+*.py[cod]
+db.sqlite3
+*.log
+
+*/migrations/
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Node
+node_modules/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
