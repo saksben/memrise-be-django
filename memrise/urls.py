@@ -17,11 +17,12 @@ Including another URLconf
 
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import UserViewSet, CourseViewSet
+from .views import UserViewSet, CourseViewSet, LanguageViewSet
 
 router = DefaultRouter()
 router.register(r'users', UserViewSet, basename='user')
 router.register(r'courses', CourseViewSet, basename='course')
+router.register(r'languages', LanguageViewSet, basename='language')
 
 urlpatterns = [
     path('', include(router.urls)),
