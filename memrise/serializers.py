@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import User, Course, Language
+from .models import User, Course, Language, Lesson
 
 
 class CreateUserSerializer(serializers.ModelSerializer):
@@ -79,3 +79,17 @@ class LanguageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Language
         fields = ["id", "name", "slug"]
+
+
+class WordSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Word
+        fields = ["id", "text", "translation", "lesson"]
+
+
+class LessonSerializer(serializers.ModelSerializer):
+    words = WordSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Lesson
+        fields = ["id", "name", "lesson_index", "course", "words"]

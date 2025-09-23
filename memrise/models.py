@@ -44,12 +44,6 @@ class Course(models.Model):
         blank=True
     )
 
-    lessons = models.ManyToManyField(  
-        "Lesson",
-        related_name="courses",
-        blank=True
-    )
-
     known_language = models.ForeignKey(
         "Language",
         on_delete=models.CASCADE,
@@ -72,3 +66,17 @@ class Language(models.Model):
 
     def __str__(self):
         return self.name
+    
+
+class Lesson(models.Model):
+    name = models.CharField(max_length=255)
+    lesson_index = models.IntegerField()
+
+    course = models.ForeignKey(
+        "Course", 
+        related_name="lessons", 
+        on_delete=models.CASCADE
+    )
+
+    def __str__(self):
+        return f"{self.name} (Course {self.course_id})"

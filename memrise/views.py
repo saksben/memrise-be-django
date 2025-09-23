@@ -2,13 +2,14 @@ from rest_framework import viewsets, status
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
 
-from .models import User, Course, Language
+from .models import User, Course, Language, Lesson
 from .serializers import (CreateUserSerializer, 
                           UpdateUserSerializer, 
                           CourseSerializer, 
                           CreateCourseSerializer, 
                           UpdateCourseSerializer,
-                          LanguageSerializer)
+                          LanguageSerializer,
+                          LessonSerializer)
 
 
 class UserViewSet(viewsets.ViewSet):
@@ -74,3 +75,8 @@ class CourseViewSet(viewsets.ViewSet):
 class LanguageViewSet(viewsets.ModelViewSet):
     queryset = Language.objects.all()
     serializer_class = LanguageSerializer
+
+
+class LessonViewSet(viewsets.ModelViewSet):
+    queryset = Lesson.objects.all()
+    serializer_class = LessonSerializer
